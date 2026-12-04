@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1280px; height: 640px; overflow: hidden; }
+  body {
+    background: #0d1117;
+    color: #e6edf3;
+    font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .canvas { position: relative; width: 1280px; height: 640px; overflow: hidden; }
+  .grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .glow {
+    position: absolute; width: 620px; height: 620px; left: -180px; top: -220px;
+    background: radial-gradient(circle, rgba(127,119,221,0.30) 0%, rgba(127,119,221,0) 68%);
+  }
+  .left { position: absolute; left: 72px; top: 64px; width: 566px; }
+  .eyebrow { font-size: 12px; letter-spacing: 0.20em; color: #8b949e; text-transform: uppercase; }
+  h1 { font-size: 88px; line-height: 0.98; margin-top: 20px; letter-spacing: -0.03em; font-weight: 700; }
+  h1 em { font-style: normal; color: #7F77DD; }
+  .zh { font-size: 29px; line-height: 1.4; margin-top: 26px; color: #c9d1d9; font-weight: 500; }
+  .desc { font-size: 18px; line-height: 1.65; color: #8b949e; margin-top: 14px; width: 540px; }
+  .pills { display: flex; gap: 10px; margin-top: 34px; }
+  .pill {
+    border: 1px solid #30363d; border-radius: 999px; padding: 8px 16px;
+    font-size: 13px; color: #c9d1d9; background: rgba(255,255,255,0.02);
+  }
+  .pill em { font-style: normal; color: #5DCAA5; font-weight: 600; }
+  .repo { position: absolute; left: 72px; bottom: 52px; font-size: 13px; color: #6e7681; letter-spacing: 0.02em; }
+  .repo span { color: #8b949e; }
+
+  .node {
+    position: absolute; border-radius: 14px; border: 1px solid #30363d;
+    background: #161b22; padding: 16px 20px;
+  }
+  .node .k { font-family: Consolas, "Courier New", monospace; font-size: 12px; letter-spacing: 0.12em; color: #8b949e; text-transform: uppercase; }
+  .node .v { font-size: 19px; font-weight: 600; margin-top: 6px; }
+  .node .m { font-family: Consolas, "Courier New", monospace; font-size: 13px; color: #7F77DD; margin-top: 8px; }
+  .coord { left: 764px; top: 148px; width: 364px; height: 94px; border-color: #534AB7; background: #171232; }
+  .coord .v { color: #ffffff; }
+  .w1 { left: 700px; top: 352px; width: 248px; height: 116px; }
+  .w2 { left: 992px; top: 352px; width: 248px; height: 116px; }
+  .rule { position: absolute; left: 72px; top: 556px; width: 1136px; height: 1px; background: #21262d; }
+  svg.wires { position: absolute; inset: 0; }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="grid"></div>
+  <div class="glow"></div>
+
+  <svg class="wires" width="1280" height="640" fill="none">
+    <path d="M 900 242 C 886 300, 850 312, 828 348" stroke="#534AB7" stroke-width="1.5"/>
+    <path d="M 992 242 C 1006 300, 1042 312, 1064 348" stroke="#534AB7" stroke-width="1.5"/>
+    <circle cx="828" cy="348" r="3.5" fill="#7F77DD"/>
+    <circle cx="1064" cy="348" r="3.5" fill="#7F77DD"/>
+    <text x="806" y="300" fill="#6e7681" font-family="Consolas, monospace" font-size="12">lease</text>
+    <text x="1074" y="300" fill="#6e7681" font-family="Consolas, monospace" font-size="12">lease</text>
+  </svg>
+
+  <div class="left">
+    <div class="eyebrow">Vibe Kanban · federated execution</div>
+    <h1>vk-<em>federated</em></h1>
+    <div class="zh">把执行层从服务端拆出来</div>
+    <div class="desc">coordinator 统一派单，worker 注册后可在任意机器上跑 coding agent——租约与 fencing token 保证任务不丢不重。</div>
+    <div class="pills">
+      <div class="pill">零第三方依赖</div>
+      <div class="pill">Node <em>22+</em></div>
+      <div class="pill">测试 <em>8/8</em></div>
+    </div>
+  </div>
+
+  <div class="node coord">
+    <div class="k">coordinator</div>
+    <div class="v">registry · lease · fence</div>
+    <div class="m">POST /v1/jobs</div>
+  </div>
+
+  <div class="node w1">
+    <div class="k">worker</div>
+    <div class="v">Windows</div>
+    <div class="m">worktree · claude -p</div>
+  </div>
+
+  <div class="node w2">
+    <div class="k">worker</div>
+    <div class="v">macOS</div>
+    <div class="m">worktree · codex exec</div>
+  </div>
+
+  <div class="rule"></div>
+  <div class="repo">github.com/<span>qinghu762-afk/AGIC</span></div>
+</div>
+</body>
+</html>

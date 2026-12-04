@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1280px; height: 420px; overflow: hidden; }
+  body {
+    background: #0d1117; color: #e6edf3;
+    font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .canvas { position: relative; width: 1280px; height: 420px; overflow: hidden; }
+  .grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+  .glow {
+    position: absolute; width: 560px; height: 560px; left: -200px; top: -240px;
+    background: radial-gradient(circle, rgba(127,119,221,0.28) 0%, rgba(127,119,221,0) 70%);
+  }
+  .left { position: absolute; left: 64px; top: 58px; width: 620px; }
+  .eyebrow { font-size: 12px; letter-spacing: 0.20em; color: #8b949e; text-transform: uppercase; }
+  h1 { font-size: 66px; line-height: 1; margin-top: 16px; letter-spacing: -0.03em; font-weight: 700; }
+  h1 em { font-style: normal; color: #7F77DD; }
+  .tag { font-size: 21px; color: #c9d1d9; margin-top: 18px; }
+  .pills { display: flex; gap: 10px; margin-top: 26px; }
+  .pill {
+    border: 1px solid #30363d; border-radius: 999px; padding: 7px 15px;
+    font-size: 13px; color: #c9d1d9; background: rgba(255,255,255,0.02);
+  }
+  .pill em { font-style: normal; color: #5DCAA5; font-weight: 600; }
+
+  .node {
+    position: absolute; border-radius: 12px; border: 1px solid #30363d;
+    background: #161b22; padding: 13px 16px;
+  }
+  .node .k { font-family: Consolas, monospace; font-size: 11px; letter-spacing: 0.12em; color: #8b949e; text-transform: uppercase; }
+  .node .v { font-size: 16px; font-weight: 600; margin-top: 5px; }
+  .node .m { font-family: Consolas, monospace; font-size: 12px; color: #7F77DD; margin-top: 6px; }
+  .coord { left: 764px; top: 62px; width: 380px; height: 82px; border-color: #534AB7; background: #171232; }
+  .w1 { left: 700px; top: 256px; width: 208px; height: 104px; }
+  .w2 { left: 936px; top: 256px; width: 208px; height: 104px; }
+  svg.wires { position: absolute; inset: 0; }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="grid"></div>
+  <div class="glow"></div>
+
+  <svg class="wires" width="1280" height="420" fill="none">
+    <path d="M 900 146 C 890 200, 860 214, 840 252" stroke="#534AB7" stroke-width="1.4"/>
+    <path d="M 1008 146 C 1018 200, 1048 214, 1068 252" stroke="#534AB7" stroke-width="1.4"/>
+    <circle cx="840" cy="252" r="3" fill="#7F77DD"/>
+    <circle cx="1068" cy="252" r="3" fill="#7F77DD"/>
+  </svg>
+
+  <div class="left">
+    <div class="eyebrow">Vibe Kanban · federated execution</div>
+    <h1>vk-<em>federated</em></h1>
+    <div class="tag">coordinator 派单，worker 在任意机器跑 agent</div>
+    <div class="pills">
+      <div class="pill">零第三方依赖</div>
+      <div class="pill">Node <em>22+</em></div>
+      <div class="pill">租约 <em>+ fencing</em></div>
+      <div class="pill">测试 <em>8/8</em></div>
+    </div>
+  </div>
+
+  <div class="node coord">
+    <div class="k">coordinator</div>
+    <div class="v">registry · lease · fence</div>
+  </div>
+  <div class="node w1">
+    <div class="k">worker</div>
+    <div class="v">Windows</div>
+    <div class="m">worktree · claude</div>
+  </div>
+  <div class="node w2">
+    <div class="k">worker</div>
+    <div class="v">macOS</div>
+    <div class="m">worktree · codex</div>
+  </div>
+</div>
+</body>
+</html>

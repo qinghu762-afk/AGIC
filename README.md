@@ -1,5 +1,7 @@
 # vk-federated
 
+<img src="assets/readme-banner.svg" alt="vk-federated: coordinator + registrable worker layer" width="100%">
+
 > Coordinator + registrable worker layer for [Vibe Kanban](https://github.com/BloopAI/vibe-kanban).
 > 把「执行」从服务端拆出来：worker 注册上来，就能在任意机器上跑 coding agent。
 
@@ -95,6 +97,7 @@ apps/coordinator/src  store.mjs(日志) core.mjs(引擎) server.mjs(HTTP) cli.mj
 apps/worker/src       client.mjs(重试) executor.mjs(worktree+进程) runner.mjs(主循环)
 packages/protocol     schema 校验、错误码、哈希
 tests                 6 个协调层测试 + 2 个端到端测试
+assets                展示图成品(SVG)与 HTML 源文件
 ```
 
 ## 限制

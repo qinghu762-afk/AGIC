@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" width="100%" role="img" aria-label="vk-federated">
+  <title>vk-federated — coordinator + registrable worker layer for Vibe Kanban</title>
+  <defs>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0H0V36" fill="none" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#7F77DD" stop-opacity="0.28"/>
+      <stop offset="70%" stop-color="#7F77DD" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      .sans { font-family: "Segoe UI", "Microsoft YaHei", system-ui, -apple-system, sans-serif; }
+      .mono { font-family: Consolas, "SFMono-Regular", Menlo, monospace; }
+      .eyebrow { font-size: 12px; letter-spacing: 3px; fill: #8b949e; }
+      .h1 { font-size: 64px; font-weight: 700; letter-spacing: -1.5px; fill: #e6edf3; }
+      .tag { font-size: 20px; fill: #c9d1d9; }
+      .pill { font-size: 13px; fill: #c9d1d9; }
+      .pill-accent { fill: #5DCAA5; font-weight: 600; }
+      .node-k { font-size: 11px; letter-spacing: 1.5px; fill: #8b949e; }
+      .node-v { font-size: 16px; font-weight: 600; fill: #e6edf3; }
+      .node-m { font-size: 12px; fill: #7F77DD; }
+    </style>
+  </defs>
+
+  <rect width="1280" height="420" fill="#0d1117"/>
+  <rect width="1280" height="420" fill="url(#grid)"/>
+  <circle cx="60" cy="-20" r="300" fill="url(#glow)"/>
+
+  <g class="sans">
+    <text class="eyebrow" x="64" y="74">VIBE KANBAN · FEDERATED EXECUTION</text>
+    <text class="h1" x="64" y="146">vk-<tspan fill="#7F77DD">federated</tspan></text>
+    <text class="tag" x="64" y="190">coordinator 派单，worker 在任意机器跑 agent</text>
+  </g>
+
+  <g class="sans">
+    <rect x="64" y="214" width="110" height="34" rx="17" fill="#ffffff" fill-opacity="0.02" stroke="#30363d"/>
+    <text class="pill" x="78" y="236">零第三方依赖</text>
+    <rect x="184" y="214" width="92" height="34" rx="17" fill="#ffffff" fill-opacity="0.02" stroke="#30363d"/>
+    <text class="pill" x="198" y="236">Node <tspan class="pill-accent">22+</tspan></text>
+    <rect x="286" y="214" width="124" height="34" rx="17" fill="#ffffff" fill-opacity="0.02" stroke="#30363d"/>
+    <text class="pill" x="300" y="236">租约 <tspan class="pill-accent">+ fencing</tspan></text>
+    <rect x="420" y="214" width="84" height="34" rx="17" fill="#ffffff" fill-opacity="0.02" stroke="#30363d"/>
+    <text class="pill" x="434" y="236">测试 <tspan class="pill-accent">8/8</tspan></text>
+  </g>
+
+  <g stroke="#534AB7" stroke-width="1.4" fill="none">
+    <path d="M900 146 C890 200, 860 214, 840 252"/>
+    <path d="M1008 146 C1018 200, 1048 214, 1068 252"/>
+  </g>
+  <circle cx="840" cy="252" r="3" fill="#7F77DD"/>
+  <circle cx="1068" cy="252" r="3" fill="#7F77DD"/>
+
+  <rect x="764" y="62" width="380" height="82" rx="12" fill="#171232" stroke="#534AB7"/>
+  <g class="sans">
+    <text class="mono node-k" x="784" y="90">COORDINATOR</text>
+    <text class="node-v" x="784" y="116">registry · lease · fence</text>
+  </g>
+
+  <rect x="700" y="256" width="208" height="104" rx="12" fill="#161b22" stroke="#30363d"/>
+  <g class="sans">
+    <text class="mono node-k" x="716" y="282">WORKER</text>
+    <text class="node-v" x="716" y="306">Windows</text>
+    <text class="mono node-m" x="716" y="330">worktree · claude</text>
+  </g>
+
+  <rect x="936" y="256" width="208" height="104" rx="12" fill="#161b22" stroke="#30363d"/>
+  <g class="sans">
+    <text class="mono node-k" x="952" y="282">WORKER</text>
+    <text class="node-v" x="952" y="306">macOS</text>
+    <text class="mono node-m" x="952" y="330">worktree · codex</text>
+  </g>
+</svg>
