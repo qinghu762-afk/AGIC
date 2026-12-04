@@ -1,0 +1,13 @@
+{
+  "name": "@vkf/coordinator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "vkf-coordinator": "src/cli.mjs"
+  },
+  "main": "src/server.mjs",
+  "dependencies": {
+    "@vkf/protocol": "workspace:*"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "vk-federated",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Coordinator + registrable worker layer for Vibe Kanban: run coding agents on any machine.",
+  "license": "Apache-2.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "coordinator": "node apps/coordinator/src/cli.mjs",
+    "worker": "node apps/worker/src/cli.mjs"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

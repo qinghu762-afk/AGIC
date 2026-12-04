@@ -1,0 +1,19 @@
+{
+  "coordinator": "http://192.168.1.10:8787",
+  "joinToken": "replace-with-your-join-token",
+  "name": "win-gpu-01",
+  "slots": 2,
+  "labels": {
+    "zone": "cn-east",
+    "gpu": "4090"
+  },
+  "workRoot": "D:/vkf/work",
+  "stateDir": "D:/vkf/state",
+  "leaseWaitMs": 25000,
+  "keepWorktrees": false,
+  "agents": {
+    "claude": ["claude", "-p", "--permission-mode", "acceptEdits"],
+    "codex": ["codex", "exec", "--full-auto", "-"],
+    "gemini": ["gemini", "-p"]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "@vkf/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "vkf-worker": "src/cli.mjs"
+  },
+  "main": "src/runner.mjs",
+  "dependencies": {
+    "@vkf/protocol": "workspace:*"
+  }
+}
